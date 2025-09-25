@@ -1,0 +1,26 @@
+# MRI Model Configuration
+model:
+  name: "EnhancedFusionSegNet"
+  in_channels: 2
+  num_classes: 1
+  base_channels: 64
+  attention_ratio: 16
+
+training:
+  batch_size: 4
+  learning_rate: 0.001
+  num_epochs: 100
+  optimizer: "Adam"
+  weight_decay: 1e-5
+  loss_function: "BCEWithLogitsLoss"
+
+preprocessing:
+  target_size: [256, 256]
+  normalization: "min_max"
+  use_middle_slice: true
+
+data:
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  random_seed: 42

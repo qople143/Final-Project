@@ -1,0 +1,27 @@
+# EEG Model Configuration
+model:
+  name: "EEGMotorImageryNet"
+  input_size: 320
+  num_classes: 3
+  hidden_sizes: [256, 128, 64]
+  dropout_rates: [0.5, 0.3, 0.0]
+
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  num_epochs: 50
+  optimizer: "Adam"
+  weight_decay: 1e-4
+
+preprocessing:
+  sampling_rate: 128
+  bandpass_low: 8.0
+  bandpass_high: 30.0
+  epoch_length: 1.0
+  overlap: 0.5
+
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  random_seed: 42

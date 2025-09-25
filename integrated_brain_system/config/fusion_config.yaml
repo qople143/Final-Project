@@ -1,0 +1,19 @@
+# Multimodal Fusion Configuration
+model:
+  name: "MultiModalFusion"
+  eeg_features: 64
+  mri_features: 256
+  fusion_hidden: 128
+  output_classes: 1
+
+training:
+  batch_size: 16
+  learning_rate: 0.0005
+  num_epochs: 30
+  optimizer: "Adam"
+  weight_decay: 1e-4
+
+integration:
+  eeg_weight: 0.4
+  mri_weight: 0.6
+  fusion_threshold: 0.5
